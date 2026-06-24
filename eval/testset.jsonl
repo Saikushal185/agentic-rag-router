@@ -1,0 +1,18 @@
+{"question": "How many orders have an amount over $100?", "expected": ["query_sql"]}
+{"question": "Who are the top 5 customers by total order amount?", "expected": ["query_sql"]}
+{"question": "How many customers are in the Gold tier?", "expected": ["query_sql"]}
+{"question": "What is the total revenue from completed orders?", "expected": ["query_sql"]}
+{"question": "How many orders were cancelled?", "expected": ["query_sql"]}
+{"question": "What is the average order amount per country?", "expected": ["query_sql"]}
+{"question": "What is your return policy?", "expected": ["search_docs"]}
+{"question": "How long do refunds take to process?", "expected": ["search_docs"]}
+{"question": "How much does expedited shipping cost?", "expected": ["search_docs"]}
+{"question": "How do I reset my password?", "expected": ["search_docs"]}
+{"question": "Do you sell my personal data?", "expected": ["search_docs"]}
+{"question": "Can I save multiple shipping addresses?", "expected": ["search_docs"]}
+{"question": "What is the latest news about the Mars rover?", "expected": ["web_search"]}
+{"question": "Who won the most recent World Cup?", "expected": ["web_search"]}
+{"question": "What is today's price of Bitcoin?", "expected": ["web_search"]}
+{"question": "What are the newest AI model releases this week?", "expected": ["web_search"]}
+{"question": "What is our refund policy, and how many orders were returned?", "expected": ["search_docs", "query_sql"]}
+{"question": "How much does overnight shipping cost, and how many orders shipped overnight-eligible amounts over $200?", "expected": ["search_docs", "query_sql"]}

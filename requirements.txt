@@ -1,0 +1,16 @@
+# Core
+anthropic>=0.40.0
+chromadb>=0.5.0
+streamlit>=1.36.0
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+
+# Local embedding backend (default, offline)
+sentence-transformers>=3.0.0
+
+# --- Optional extras (uncomment / install as needed) ---
+# API embedding backends:
+#   pip install voyageai      # EMBEDDING_BACKEND=voyage  -> needs VOYAGE_API_KEY
+#   pip install openai        # EMBEDDING_BACKEND=openai  -> needs OPENAI_API_KEY
+# Real web search backend (example):
+#   pip install tavily-python # WEB_SEARCH_BACKEND=tavily -> needs TAVILY_API_KEY
