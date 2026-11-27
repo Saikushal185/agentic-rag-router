@@ -1,0 +1,5 @@
+{
+  "promise": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+  "eligibility": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders.",
+  "escalation": "Demo policy: send a weekly state exception summary to the regional operations lead."
+}
