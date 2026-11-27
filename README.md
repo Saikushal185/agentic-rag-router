@@ -1,3 +1,28 @@
+# Can an operations copilot answer from verifiable evidence?
+
+On 20 held-out questions, the refined offline router chose the expected route **20/20**, returned the correct number **10/10**, supported answerable responses **15/15** and clarified or abstained **5/5**. The simple keyword baseline routed **12/20** correctly. The live Anthropic comparison is pending. These templated questions exercise state aggregates and three passages.
+
+**Acceptance test** Ask the four [demonstration questions](HANDOFF.md#demonstration), inspect each query or passage, and expand its evaluator decision. Example: **SP had 1,820 late orders**.
+
+![Mixed answer and supporting evidence](reports/desktop.png)
+
+## Reproduce the operations case
+
+From this repository with Python 3.12 in an active virtual environment:
+
+```sh
+pip install -r requirements-operations.txt
+python scripts/build_operations.py
+python eval/operations.py baseline development
+python eval/operations.py frozen development
+python eval/operations.py baseline heldout
+python eval/operations.py frozen heldout
+python -m unittest discover -s eval -p test_operations.py
+streamlit run app.py
+```
+
+The included state export runs independently. [Source, trace files, limitations and interview notes](HANDOFF.md). For an explicitly authorized paid comparison, install `anthropic`, set `ANTHROPIC_API_KEY` outside Git and run `python eval/operations.py llm development` and `python eval/operations.py llm heldout`. Model usage, latency, price and accuracy remain unmeasured for that route. The original chat uses the separate full installation below.
+
 # 🧭 agentic-rag-router
 
 An MVP **agentic RAG assistant** that answers a natural-language question by

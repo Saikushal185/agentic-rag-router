@@ -11,6 +11,13 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
+st.set_page_config(page_title="Operations copilot", layout="wide")
+
+if st.sidebar.radio("Workspace", ["Delivery evidence", "Original model chat"]) == "Delivery evidence":
+    from operations_ui import render
+    render()
+    st.stop()
+
 from agentic_rag.config import (  # noqa: E402
     EMBEDDING_BACKEND,
     ROUTER_MODEL,
@@ -21,7 +28,7 @@ from agentic_rag.router import answer  # noqa: E402
 
 LABELS = {"query_sql": "🗄️ SQL", "search_docs": "📚 Docs", "web_search": "🌐 Web"}
 
-st.set_page_config(page_title="Agentic RAG Router", page_icon="🧭", layout="wide")
+
 st.title("🧭 Agentic RAG Router")
 st.caption("Routes each question to SQL · Docs (RAG) · Web — and shows what fired.")
 

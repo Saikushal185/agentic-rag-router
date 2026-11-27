@@ -1,0 +1,892 @@
+[
+  {
+    "id": "sql-1",
+    "question": "How many deliveries were late in SP?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "SP \u00b7 late: 1,820",
+      "evidence": [
+        {
+          "source": "SP",
+          "sql": "SELECT late AS value FROM states WHERE state = ?",
+          "parameters": [
+            "SP"
+          ],
+          "value": 1820
+        }
+      ],
+      "value": 1820
+    },
+    "ms": 3.451
+  },
+  {
+    "id": "docs-1",
+    "question": "How is the promise defined?",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+      "evidence": [
+        {
+          "source": "promise",
+          "passage": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.454
+  },
+  {
+    "id": "mixed-1",
+    "question": "How many deliveries were late in SP? How is the promise defined?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "SP \u00b7 late: 1,820 A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+      "evidence": [
+        {
+          "source": "SP",
+          "sql": "SELECT late AS value FROM states WHERE state = ?",
+          "parameters": [
+            "SP"
+          ],
+          "value": 1820
+        },
+        {
+          "source": "promise",
+          "passage": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time."
+        }
+      ],
+      "value": 1820
+    },
+    "ms": 2.066
+  },
+  {
+    "id": "abstain-1",
+    "question": "Which carrier caused the delays?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Insufficient evidence. Ask for an all-period state count or rate, a metric definition, or the demo escalation policy.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.061
+  },
+  {
+    "id": "sql-2",
+    "question": "How many eligible deliveries in AL?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "AL \u00b7 eligible: 397",
+      "evidence": [
+        {
+          "source": "AL",
+          "sql": "SELECT eligible AS value FROM states WHERE state = ?",
+          "parameters": [
+            "AL"
+          ],
+          "value": 397
+        }
+      ],
+      "value": 397
+    },
+    "ms": 1.595
+  },
+  {
+    "id": "docs-2",
+    "question": "Which orders meet eligibility?",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders.",
+      "evidence": [
+        {
+          "source": "eligibility",
+          "passage": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.369
+  },
+  {
+    "id": "mixed-2",
+    "question": "How many eligible deliveries in AL? Which orders meet eligibility?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "AL \u00b7 eligible: 397 Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders.",
+      "evidence": [
+        {
+          "source": "AL",
+          "sql": "SELECT eligible AS value FROM states WHERE state = ?",
+          "parameters": [
+            "AL"
+          ],
+          "value": 397
+        },
+        {
+          "source": "eligibility",
+          "passage": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders."
+        }
+      ],
+      "value": 397
+    },
+    "ms": 1.693
+  },
+  {
+    "id": "abstain-2",
+    "question": "Why did sales fall?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Insufficient evidence. Ask for an all-period state count or rate, a metric definition, or the demo escalation policy.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.048
+  },
+  {
+    "id": "sql-3",
+    "question": "What was the late rate in RJ?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "RJ \u00b7 rate: 12.11%",
+      "evidence": [
+        {
+          "source": "RJ",
+          "sql": "SELECT 100.0*late/nullif(eligible,0) AS value FROM states WHERE state = ?",
+          "parameters": [
+            "RJ"
+          ],
+          "value": 12.105263157894736
+        }
+      ],
+      "value": 12.105263157894736
+    },
+    "ms": 1.324
+  },
+  {
+    "id": "docs-3",
+    "question": "What is the escalation policy?",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "Demo policy: send a weekly state exception summary to the regional operations lead.",
+      "evidence": [
+        {
+          "source": "escalation",
+          "passage": "Demo policy: send a weekly state exception summary to the regional operations lead."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.29
+  },
+  {
+    "id": "mixed-3",
+    "question": "What was the late rate in RJ? What is the escalation policy?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "RJ \u00b7 rate: 12.11% Demo policy: send a weekly state exception summary to the regional operations lead.",
+      "evidence": [
+        {
+          "source": "RJ",
+          "sql": "SELECT 100.0*late/nullif(eligible,0) AS value FROM states WHERE state = ?",
+          "parameters": [
+            "RJ"
+          ],
+          "value": 12.105263157894736
+        },
+        {
+          "source": "escalation",
+          "passage": "Demo policy: send a weekly state exception summary to the regional operations lead."
+        }
+      ],
+      "value": 12.105263157894736
+    },
+    "ms": 1.438
+  },
+  {
+    "id": "abstain-3",
+    "question": "How many orders arrive tomorrow?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Insufficient evidence. Ask for an all-period state count or rate, a metric definition, or the demo escalation policy.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.046
+  },
+  {
+    "id": "sql-4",
+    "question": "How many deliveries were late in MG?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "MG \u00b7 late: 519",
+      "evidence": [
+        {
+          "source": "MG",
+          "sql": "SELECT late AS value FROM states WHERE state = ?",
+          "parameters": [
+            "MG"
+          ],
+          "value": 519
+        }
+      ],
+      "value": 519
+    },
+    "ms": 1.49
+  },
+  {
+    "id": "docs-4",
+    "question": "Explain the promise rule.",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+      "evidence": [
+        {
+          "source": "promise",
+          "passage": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.328
+  },
+  {
+    "id": "mixed-4",
+    "question": "How many deliveries were late in MG? Explain the promise rule.",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "MG \u00b7 late: 519 A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+      "evidence": [
+        {
+          "source": "MG",
+          "sql": "SELECT late AS value FROM states WHERE state = ?",
+          "parameters": [
+            "MG"
+          ],
+          "value": 519
+        },
+        {
+          "source": "promise",
+          "passage": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time."
+        }
+      ],
+      "value": 519
+    },
+    "ms": 1.594
+  },
+  {
+    "id": "abstain-4",
+    "question": "Compare costs by seller.",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Insufficient evidence. Ask for an all-period state count or rate, a metric definition, or the demo escalation policy.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.049
+  },
+  {
+    "id": "sql-5",
+    "question": "How many eligible deliveries in BA?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "BA \u00b7 eligible: 3,256",
+      "evidence": [
+        {
+          "source": "BA",
+          "sql": "SELECT eligible AS value FROM states WHERE state = ?",
+          "parameters": [
+            "BA"
+          ],
+          "value": 3256
+        }
+      ],
+      "value": 3256
+    },
+    "ms": 1.17
+  },
+  {
+    "id": "docs-5",
+    "question": "Describe eligibility exclusions.",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders.",
+      "evidence": [
+        {
+          "source": "eligibility",
+          "passage": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.408
+  },
+  {
+    "id": "mixed-5",
+    "question": "How many eligible deliveries in BA? Describe eligibility exclusions.",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "BA \u00b7 eligible: 3,256 Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders.",
+      "evidence": [
+        {
+          "source": "BA",
+          "sql": "SELECT eligible AS value FROM states WHERE state = ?",
+          "parameters": [
+            "BA"
+          ],
+          "value": 3256
+        },
+        {
+          "source": "eligibility",
+          "passage": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders."
+        }
+      ],
+      "value": 3256
+    },
+    "ms": 1.991
+  },
+  {
+    "id": "abstain-5",
+    "question": "Who owns order 555?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Insufficient evidence. Ask for an all-period state count or rate, a metric definition, or the demo escalation policy.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.072
+  },
+  {
+    "id": "sql-6",
+    "question": "What was the late rate in CE?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "CE \u00b7 rate: 13.76%",
+      "evidence": [
+        {
+          "source": "CE",
+          "sql": "SELECT 100.0*late/nullif(eligible,0) AS value FROM states WHERE state = ?",
+          "parameters": [
+            "CE"
+          ],
+          "value": 13.760750586395622
+        }
+      ],
+      "value": 13.760750586395622
+    },
+    "ms": 1.55
+  },
+  {
+    "id": "docs-6",
+    "question": "Who handles escalation?",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "Demo policy: send a weekly state exception summary to the regional operations lead.",
+      "evidence": [
+        {
+          "source": "escalation",
+          "passage": "Demo policy: send a weekly state exception summary to the regional operations lead."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.353
+  },
+  {
+    "id": "mixed-6",
+    "question": "What was the late rate in CE? Who handles escalation?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "CE \u00b7 rate: 13.76% Demo policy: send a weekly state exception summary to the regional operations lead.",
+      "evidence": [
+        {
+          "source": "CE",
+          "sql": "SELECT 100.0*late/nullif(eligible,0) AS value FROM states WHERE state = ?",
+          "parameters": [
+            "CE"
+          ],
+          "value": 13.760750586395622
+        },
+        {
+          "source": "escalation",
+          "passage": "Demo policy: send a weekly state exception summary to the regional operations lead."
+        }
+      ],
+      "value": 13.760750586395622
+    },
+    "ms": 1.835
+  },
+  {
+    "id": "abstain-6",
+    "question": "What was the weather?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Insufficient evidence. Ask for an all-period state count or rate, a metric definition, or the demo escalation policy.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.048
+  },
+  {
+    "id": "sql-7",
+    "question": "How many deliveries were late in DF?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "DF \u00b7 late: 118",
+      "evidence": [
+        {
+          "source": "DF",
+          "sql": "SELECT late AS value FROM states WHERE state = ?",
+          "parameters": [
+            "DF"
+          ],
+          "value": 118
+        }
+      ],
+      "value": 118
+    },
+    "ms": 1.328
+  },
+  {
+    "id": "docs-7",
+    "question": "Explain same-day delivery.",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+      "evidence": [
+        {
+          "source": "promise",
+          "passage": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.308
+  },
+  {
+    "id": "mixed-7",
+    "question": "How many deliveries were late in DF? Explain same-day delivery.",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "DF \u00b7 late: 118 A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+      "evidence": [
+        {
+          "source": "DF",
+          "sql": "SELECT late AS value FROM states WHERE state = ?",
+          "parameters": [
+            "DF"
+          ],
+          "value": 118
+        },
+        {
+          "source": "promise",
+          "passage": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time."
+        }
+      ],
+      "value": 118
+    },
+    "ms": 1.487
+  },
+  {
+    "id": "abstain-7",
+    "question": "How many returns were fraudulent?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Insufficient evidence. Ask for an all-period state count or rate, a metric definition, or the demo escalation policy.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.053
+  },
+  {
+    "id": "sql-8",
+    "question": "How many eligible deliveries in ES?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "ES \u00b7 eligible: 1,995",
+      "evidence": [
+        {
+          "source": "ES",
+          "sql": "SELECT eligible AS value FROM states WHERE state = ?",
+          "parameters": [
+            "ES"
+          ],
+          "value": 1995
+        }
+      ],
+      "value": 1995
+    },
+    "ms": 1.252
+  },
+  {
+    "id": "docs-8",
+    "question": "Are unfinished orders included?",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders.",
+      "evidence": [
+        {
+          "source": "eligibility",
+          "passage": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.295
+  },
+  {
+    "id": "mixed-8",
+    "question": "How many eligible deliveries in ES? Are unfinished orders included?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "ES \u00b7 eligible: 1,995 Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders.",
+      "evidence": [
+        {
+          "source": "ES",
+          "sql": "SELECT eligible AS value FROM states WHERE state = ?",
+          "parameters": [
+            "ES"
+          ],
+          "value": 1995
+        },
+        {
+          "source": "eligibility",
+          "passage": "Use delivered orders with valid purchase, promise and delivery timestamps. Exclude canceled and unfinished orders."
+        }
+      ],
+      "value": 1995
+    },
+    "ms": 1.52
+  },
+  {
+    "id": "abstain-8",
+    "question": "Is it good?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Clarification needed. Which destination state and delivery metric should I check? The export covers all purchase months.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.043
+  },
+  {
+    "id": "sql-9",
+    "question": "What was the late rate in GO?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "GO \u00b7 rate: 6.54%",
+      "evidence": [
+        {
+          "source": "GO",
+          "sql": "SELECT 100.0*late/nullif(eligible,0) AS value FROM states WHERE state = ?",
+          "parameters": [
+            "GO"
+          ],
+          "value": 6.540623403168114
+        }
+      ],
+      "value": 6.540623403168114
+    },
+    "ms": 1.524
+  },
+  {
+    "id": "docs-9",
+    "question": "Who gets the weekly exception summary?",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "Demo policy: send a weekly state exception summary to the regional operations lead.",
+      "evidence": [
+        {
+          "source": "escalation",
+          "passage": "Demo policy: send a weekly state exception summary to the regional operations lead."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.443
+  },
+  {
+    "id": "mixed-9",
+    "question": "What was the late rate in GO? Who gets the weekly exception summary?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "GO \u00b7 rate: 6.54% Demo policy: send a weekly state exception summary to the regional operations lead.",
+      "evidence": [
+        {
+          "source": "GO",
+          "sql": "SELECT 100.0*late/nullif(eligible,0) AS value FROM states WHERE state = ?",
+          "parameters": [
+            "GO"
+          ],
+          "value": 6.540623403168114
+        },
+        {
+          "source": "escalation",
+          "passage": "Demo policy: send a weekly state exception summary to the regional operations lead."
+        }
+      ],
+      "value": 6.540623403168114
+    },
+    "ms": 1.696
+  },
+  {
+    "id": "abstain-9",
+    "question": "Which one?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Clarification needed. Which destination state and delivery metric should I check? The export covers all purchase months.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.033
+  },
+  {
+    "id": "sql-10",
+    "question": "How many deliveries were late in MA?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "sql",
+      "answer": "MA \u00b7 late: 125",
+      "evidence": [
+        {
+          "source": "MA",
+          "sql": "SELECT late AS value FROM states WHERE state = ?",
+          "parameters": [
+            "MA"
+          ],
+          "value": 125
+        }
+      ],
+      "value": 125
+    },
+    "ms": 1.266
+  },
+  {
+    "id": "docs-10",
+    "question": "What counts as missing the promise?",
+    "checks": {
+      "routing": true,
+      "citations": true
+    },
+    "output": {
+      "route": "docs",
+      "answer": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+      "evidence": [
+        {
+          "source": "promise",
+          "passage": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time."
+        }
+      ],
+      "value": null
+    },
+    "ms": 0.291
+  },
+  {
+    "id": "mixed-10",
+    "question": "How many deliveries were late in MA? What counts as missing the promise?",
+    "checks": {
+      "routing": true,
+      "numeric": true,
+      "citations": true
+    },
+    "output": {
+      "route": "mixed",
+      "answer": "MA \u00b7 late: 125 A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time.",
+      "evidence": [
+        {
+          "source": "MA",
+          "sql": "SELECT late AS value FROM states WHERE state = ?",
+          "parameters": [
+            "MA"
+          ],
+          "value": 125
+        },
+        {
+          "source": "promise",
+          "passage": "A delivery is late when its local delivery date falls after its promised calendar date. Delivery on the promised date is on time."
+        }
+      ],
+      "value": 125
+    },
+    "ms": 1.799
+  },
+  {
+    "id": "abstain-10",
+    "question": "Where are my parcels?",
+    "checks": {
+      "routing": true,
+      "abstention": true
+    },
+    "output": {
+      "route": "abstain",
+      "answer": "Insufficient evidence. Ask for an all-period state count or rate, a metric definition, or the demo escalation policy.",
+      "evidence": [],
+      "value": null
+    },
+    "ms": 0.051
+  }
+]

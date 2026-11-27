@@ -13,8 +13,18 @@ def connect_ro(db_path: Path = DB_PATH) -> sqlite3.Connection:
         raise FileNotFoundError(
             f"{db_path} not found. Run: python scripts/seed_db.py"
         )
-    uri = f"file:{db_path}?mode=ro"
+    uri = db_path.resolve().as_uri() + "?mode=ro"
     conn = sqlite3.connect(uri, uri=True)
+    conn.execute("PRAGMA query_only=ON")
+    def authorize(action, first, second, database, trigger):
+        if action in (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_RECURSIVE):
+            return sqlite3.SQLITE_OK
+        if action == sqlite3.SQLITE_FUNCTION and second != "load_extension":
+            return sqlite3.SQLITE_OK
+        if action == sqlite3.SQLITE_PRAGMA and first == "table_info":
+            return sqlite3.SQLITE_OK
+        return sqlite3.SQLITE_DENY
+    conn.set_authorizer(authorize)
     conn.row_factory = sqlite3.Row
     return conn
 
