@@ -4,6 +4,10 @@ On 20 held-out questions, the refined offline router chose the expected route **
 
 **Acceptance test** Ask the four [demonstration questions](HANDOFF.md#demonstration), inspect each query or passage, and expand its evaluator decision. Example: **SP had 1,820 late orders**.
 
+[Watch the 21-second demo — Trace a delivery answer to its SQL evidence](reports/demo.mp4)
+
+Music excerpt from “Happy Beats / Business Moves, Vol. 1” by [Sascha Ende](https://ende.app/), trimmed and mixed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ![Mixed answer and supporting evidence](reports/desktop.png)
 
 ## Reproduce the operations case
